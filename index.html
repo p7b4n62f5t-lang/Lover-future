@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -6,208 +5,83 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f7c3dc">
   <title>LOVE FUTURE</title>
-
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: Arial, sans-serif;
-      background: #fff7fb;
-      color: #392532;
+      font-family: Arial, sans-serif; background: #fff7fb; color: #392532;
       min-height: 100vh;
     }
-
     header {
       background: linear-gradient(135deg, #f5b5d1, #fff);
-      padding: 22px 15px;
-      text-align: center;
-      border-bottom: 1px solid #edc7d9;
+      padding: 24px 15px; text-align: center; border-bottom: 1px solid #edc7d9;
     }
-
-    header h1 {
-      color: #b52f70;
-      letter-spacing: 2px;
-      font-size: 27px;
-    }
-
-    header p {
-      margin-top: 6px;
-      color: #76566a;
-      font-size: 13px;
-    }
-
-    main {
-      width: 100%;
-      max-width: 560px;
-      margin: auto;
-      padding: 18px;
-    }
-
+    header h1 { color: #b52f70; letter-spacing: 2px; font-size: 28px; }
+    header p { margin-top: 6px; color: #76566a; font-size: 13px; }
+    main { width: 100%; max-width: 580px; margin: auto; padding: 18px; }
     .card {
-      background: white;
-      border: 1px solid #f0d6e3;
-      border-radius: 17px;
-      padding: 20px;
-      margin-bottom: 17px;
-      box-shadow: 0 5px 18px #dcaac022;
+      background: #fff; border: 1px solid #f0d6e3; border-radius: 17px;
+      padding: 20px; margin-bottom: 17px; box-shadow: 0 5px 18px #dcaac022;
     }
-
-    h2 {
-      color: #b52f70;
-      margin-bottom: 13px;
-      font-size: 21px;
-    }
-
-    h3 {
-      color: #a43a70;
-      margin-bottom: 10px;
-    }
-
-    p {
-      line-height: 1.5;
-    }
-
+    h2 { color: #b52f70; margin-bottom: 13px; font-size: 21px; }
+    h3 { color: #a43a70; margin-bottom: 10px; }
+    p { line-height: 1.5; }
     input, select {
-      display: block;
-      width: 100%;
-      padding: 14px;
-      margin: 10px 0;
-      border: 1px solid #e5bfd1;
-      border-radius: 10px;
-      font-size: 16px;
-      background: #fffafd;
-      color: #392532;
+      display: block; width: 100%; padding: 14px; margin: 10px 0;
+      border: 1px solid #e5bfd1; border-radius: 10px; font-size: 16px;
+      background: #fffafd; color: #392532;
     }
-
     button {
-      display: block;
-      width: 100%;
-      border: none;
-      border-radius: 11px;
-      padding: 14px;
-      margin-top: 11px;
-      background: #c83e80;
-      color: white;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
+      display: block; width: 100%; border: 0; border-radius: 11px;
+      padding: 14px; margin-top: 11px; background: #c83e80; color: #fff;
+      font-size: 16px; font-weight: bold; cursor: pointer;
     }
-
-    button.secondary {
-      background: #ead5e0;
-      color: #753653;
-    }
-
-    button.danger {
-      background: #8d526d;
-    }
-
-    button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .small {
-      font-size: 13px;
-      color: #806879;
-      margin-top: 8px;
-    }
-
+    button.secondary { background: #ead5e0; color: #753653; }
+    button.danger { background: #8d526d; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .hidden { display: none !important; }
+    .small { font-size: 13px; color: #806879; margin-top: 8px; }
     .code {
-      font-size: 30px;
-      font-weight: bold;
-      color: #bd3477;
-      text-align: center;
-      letter-spacing: 6px;
-      padding: 15px;
-      background: #fff0f7;
-      border-radius: 12px;
-      margin: 12px 0;
+      font-size: 30px; font-weight: bold; color: #bd3477; text-align: center;
+      letter-spacing: 6px; padding: 15px; background: #fff0f7;
+      border-radius: 12px; margin: 12px 0;
     }
-
-    .participant {
-      padding: 10px;
-      margin: 7px 0;
-      background: #fff3f8;
-      border-radius: 9px;
-    }
-
-    .question {
-      background: #fff0f7;
-      border: 1px solid #f0c9dc;
-      border-radius: 12px;
-      padding: 16px;
-      font-size: 18px;
-      margin: 12px 0;
-      line-height: 1.5;
-    }
-
-    #messages {
-      height: 230px;
-      overflow-y: auto;
-      border: 1px solid #efd3e0;
-      border-radius: 12px;
-      padding: 10px;
-      margin: 12px 0;
-      background: #fffafd;
-    }
-
-    .message {
-      background: #fce8f1;
-      padding: 9px;
-      margin: 7px 0;
-      border-radius: 9px;
+    .participant, .message {
+      padding: 10px; margin: 7px 0; background: #fff3f8; border-radius: 9px;
       overflow-wrap: anywhere;
     }
-
-    .message strong {
-      color: #a52d69;
+    .question {
+      background: #fff0f7; border: 1px solid #f0c9dc; border-radius: 12px;
+      padding: 16px; font-size: 18px; margin: 12px 0; line-height: 1.5;
     }
-
-    .status {
-      text-align: center;
-      font-size: 13px;
-      color: #8a6478;
-      margin-top: 10px;
+    #messages {
+      height: 230px; overflow-y: auto; border: 1px solid #efd3e0;
+      border-radius: 12px; padding: 10px; margin: 12px 0; background: #fffafd;
     }
-
-    footer {
-      text-align: center;
-      padding: 20px;
-      color: #9b7b8c;
-      font-size: 12px;
-    }
+    .message strong { color: #a52d69; }
+    .status { text-align: center; font-size: 13px; color: #8a6478; margin-top: 10px; }
+    .status.error { color: #b42318; }
+    .status.success { color: #287a46; }
+    footer { text-align: center; padding: 20px; color: #9b7b8c; font-size: 12px; }
   </style>
 </head>
-
 <body>
-
 <header>
   <h1>LOVE FUTURE</h1>
   <p>Discover. Connect. Love.</p>
 </header>
 
 <main>
-
   <section id="home" class="card">
     <h2>Bienvenue sur LOVE FUTURE ❤️</h2>
     <p>Découvre, échange et partage des moments avec d'autres personnes.</p>
     <button id="startBtn">Commencer</button>
-    <p id="connectionStatus" class="status">Connexion en cours...</p>
+    <p id="connectionStatus" class="status">Connexion à Firebase...</p>
   </section>
 
   <section id="profile" class="card hidden">
     <h2>Ton profil</h2>
     <p>Choisis le nom que les autres participants verront.</p>
-    <input id="nameInput" type="text" maxlength="30"
+    <input id="nameInput" type="text" maxlength="30" autocomplete="nickname"
       placeholder="Ton prénom ou pseudonyme">
     <button id="saveProfileBtn">Continuer</button>
   </section>
@@ -215,28 +89,28 @@
   <section id="dashboard" class="card hidden">
     <h2>Salut <span id="displayName"></span> ❤️</h2>
     <p>Choisis comment tu souhaites jouer.</p>
-
     <button id="createDuoBtn">Créer un Duo</button>
     <button id="createGroupBtn">Créer un Groupe</button>
     <button id="showJoinBtn" class="secondary">Rejoindre avec un code</button>
+    <button id="changeNameBtn" class="secondary">Modifier mon pseudonyme</button>
   </section>
 
   <section id="joinSection" class="card hidden">
     <h2>Rejoindre une partie</h2>
     <p>Entre le code partagé par ton partenaire ou ton groupe.</p>
-    <input id="joinCodeInput" type="text" maxlength="6"
-      inputmode="numeric" placeholder="Code à 6 chiffres">
+    <input id="joinCodeInput" type="text" maxlength="6" inputmode="numeric"
+      autocomplete="one-time-code" placeholder="Code à 6 chiffres">
     <button id="joinBtn">Rejoindre</button>
     <button class="secondary backBtn">Retour</button>
   </section>
 
   <section id="room" class="hidden">
-
     <div class="card">
       <h2 id="roomTitle">Ta partie</h2>
       <p>Partage ce code avec les autres participants :</p>
       <div id="roomCode" class="code"></div>
-      <p class="small">Garde ce code privé et partage-le uniquement avec les personnes invitées.</p>
+      <p class="small">Partage ce code uniquement avec les personnes que tu souhaites inviter.</p>
+      <button id="copyCodeBtn" class="secondary">Copier le code</button>
     </div>
 
     <div class="card">
@@ -246,10 +120,7 @@
 
     <div class="card">
       <h3>Question du jeu 💗</h3>
-      <div id="currentQuestion" class="question">
-        En attente de la première question...
-      </div>
-
+      <div id="currentQuestion" class="question">En attente de la première question...</div>
       <div id="hostQuestionControls" class="hidden">
         <select id="categorySelect">
           <option value="Découverte">Découverte</option>
@@ -258,60 +129,37 @@
           <option value="Confiance">Confiance</option>
           <option value="Défi">Défi</option>
         </select>
-
-        <input id="questionInput" type="text"
-          maxlength="300" placeholder="Écris une question...">
-
+        <input id="questionInput" type="text" maxlength="300"
+          placeholder="Écris une question...">
         <button id="sendQuestionBtn">Envoyer la question</button>
       </div>
+      <p id="questionStatus" class="small"></p>
     </div>
 
     <div class="card">
       <h3>Discussion en direct 💬</h3>
-      <div id="messages"></div>
-
-      <input id="messageInput" type="text"
-        maxlength="500" placeholder="Écris ton message...">
-
+      <div id="messages" aria-live="polite"></div>
+      <input id="messageInput" type="text" maxlength="500"
+        placeholder="Écris ton message...">
       <button id="sendMessageBtn">Envoyer</button>
     </div>
 
     <div class="card">
       <button id="leaveBtn" class="danger">Quitter la partie</button>
     </div>
-
   </section>
-
 </main>
 
-<footer>
-  LOVE FUTURE · Un espace de découverte et de partage
-</footer>
+<footer>LOVE FUTURE · Un espace de découverte et de partage</footer>
 
 <script type="module">
-
-  import { initializeApp }
-    from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
   import {
-    getDatabase,
-    ref,
-    get,
-    set,
-    push,
-    onValue,
-    remove,
-    onDisconnect
+    getDatabase, ref, get, set, push, onValue, remove, onDisconnect
   } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+  import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
-  import {
-    getAuth,
-    signInAnonymously
-  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-
-
-  // CONFIGURATION FIREBASE
-
+  // Configuration de TON projet Firebase existant.
   const firebaseConfig = {
     apiKey: "AIzaSyDH_rEwn33I3I3mocfwZ4FUIA2k3iQ-TSTQE",
     authDomain: "love-future-b40cb.firebaseapp.com",
@@ -326,477 +174,332 @@
   const db = getDatabase(app);
   const auth = getAuth(app);
 
-
-  // VARIABLES
-
   let currentUser = null;
   let playerName = localStorage.getItem("loveFutureName") || "";
   let currentRoom = "";
   let currentRoomType = "";
   let isHost = false;
-
   let stopPlayersListener = null;
   let stopMessagesListener = null;
   let stopQuestionListener = null;
 
+  const $ = (id) => document.getElementById(id);
+  const roomPath = (code, child = "") =>
+    "loveFutureRooms/" + code + (child ? "/" + child : "");
 
-  // NAVIGATION
+  const sections = ["home", "profile", "dashboard", "joinSection", "room"];
 
-  const sections = [
-    "home",
-    "profile",
-    "dashboard",
-    "joinSection",
-    "room"
-  ];
-
-  /** @param {string} sectionId */
   function showSection(sectionId) {
-    sections.forEach(id => {
-      document.getElementById(id).classList.add("hidden");
-    });
-
-    const targetSection = document.getElementById(sectionId);
-
-    if (targetSection) {
-      targetSection.classList.remove("hidden");
-    }
+    sections.forEach(id => $(id).classList.add("hidden"));
+    const target = $(sectionId);
+    if (target) target.classList.remove("hidden");
   }
 
+  function setStatus(message, type = "") {
+    $("connectionStatus").textContent = message;
+    $("connectionStatus").className = "status " + type;
+  }
 
-  // CONNEXION FIREBASE
+  function stopRoomListeners() {
+    if (stopPlayersListener) stopPlayersListener();
+    if (stopMessagesListener) stopMessagesListener();
+    if (stopQuestionListener) stopQuestionListener();
+    stopPlayersListener = null;
+    stopMessagesListener = null;
+    stopQuestionListener = null;
+  }
 
-  const connectionStatus = document.getElementById("connectionStatus");
-
+  // Connexion anonyme : active "Anonymous" dans Firebase Authentication.
   try {
     const result = await signInAnonymously(auth);
     currentUser = result.user;
-
-    connectionStatus.textContent = "Connecté à LOVE FUTURE !";
+    setStatus("Connecté à LOVE FUTURE !", "success");
 
     if (playerName) {
-      document.getElementById("displayName").textContent = playerName;
+      $("displayName").textContent = playerName;
       showSection("dashboard");
     }
-
   } catch (error) {
-    console.error("Erreur Firebase :", error);
-    connectionStatus.textContent =
-      "Connexion impossible. Vérifie Internet et la configuration Firebase.";
+    console.error("Erreur de connexion Firebase :", error);
+    setStatus("Connexion impossible. Vérifie Internet et Firebase.", "error");
   }
 
-
-  // PROFIL
-
-  document.getElementById("startBtn").addEventListener("click", () => {
+  $("startBtn").addEventListener("click", () => {
     if (!currentUser) {
-      alert("Attends la connexion à Firebase.");
+      alert("La connexion n'est pas prête. Recharge la page après avoir vérifié Firebase.");
       return;
     }
-
     if (playerName) {
+      $("displayName").textContent = playerName;
       showSection("dashboard");
     } else {
       showSection("profile");
     }
   });
 
-  document.getElementById("saveProfileBtn").addEventListener("click", () => {
-    const name = document.getElementById("nameInput").value.trim();
-
-    if (!name) {
-      alert("Entre ton prénom ou un pseudonyme.");
-      return;
-    }
-
+  $("saveProfileBtn").addEventListener("click", () => {
+    const name = $("nameInput").value.trim();
+    if (!name) return alert("Entre ton prénom ou un pseudonyme.");
+    if (name.length > 30) return alert("Le pseudonyme est trop long.");
     playerName = name;
     localStorage.setItem("loveFutureName", name);
-
-    document.getElementById("displayName").textContent = name;
+    $("displayName").textContent = name;
     showSection("dashboard");
   });
 
+  $("changeNameBtn").addEventListener("click", () => {
+    $("nameInput").value = playerName;
+    showSection("profile");
+  });
 
-  // CREATION D'UNE SALLE
-
-  /** @param {"duo" | "group"} type */
+  // Crée une salle avec un code à six chiffres.
   async function createRoom(type) {
-    if (!currentUser) {
-      alert("La connexion Firebase n'est pas prête.");
+    if (!currentUser || !playerName) {
+      alert("Connecte-toi et crée d'abord ton profil.");
       return;
     }
-
     try {
       let code = "";
-      let exists = true;
-
-      while (exists) {
+      let available = false;
+      for (let attempt = 0; attempt < 10 && !available; attempt++) {
         code = String(Math.floor(100000 + Math.random() * 900000));
-
-        const roomSnapshot = await get(
-          ref(db, "loveFutureRooms/" + code + "/meta")
-        );
-
-        exists = roomSnapshot.exists();
+        const snapshot = await get(ref(db, roomPath(code, "meta")));
+        available = !snapshot.exists();
       }
+      if (!available) throw new Error("Impossible de générer un code libre.");
 
-      await set(
-        ref(db, "loveFutureRooms/" + code + "/meta"),
-        {
-          hostUid: currentUser.uid,
-          type: type,
-          createdAt: Date.now()
-        }
-      );
-
+      await set(ref(db, roomPath(code, "meta")), {
+        hostUid: currentUser.uid,
+        type,
+        createdAt: Date.now()
+      });
       await enterRoom(code);
-
     } catch (error) {
-      console.error(error);
-      alert("Impossible de créer la partie. Vérifie les règles Firebase.");
+      console.error("Création de salle :", error);
+      alert("Impossible de créer la partie. Vérifie les règles de la base de données Firebase.");
     }
   }
 
+  $("createDuoBtn").addEventListener("click", () => createRoom("duo"));
+  $("createGroupBtn").addEventListener("click", () => createRoom("group"));
+  $("showJoinBtn").addEventListener("click", () => showSection("joinSection"));
+  document.querySelectorAll(".backBtn").forEach(button =>
+    button.addEventListener("click", () => showSection("dashboard"))
+  );
 
-  document.getElementById("createDuoBtn")
-    .addEventListener("click", () => createRoom("duo"));
-
-  document.getElementById("createGroupBtn")
-    .addEventListener("click", () => createRoom("group"));
-
-
-  // REJOINDRE UNE SALLE
-
-  document.getElementById("showJoinBtn").addEventListener("click", () => {
-    showSection("joinSection");
+  $("joinCodeInput").addEventListener("input", event => {
+    event.target.value = event.target.value.replace(/\D/g, "").slice(0, 6);
   });
 
-  document.querySelectorAll(".backBtn").forEach(button => {
-    button.addEventListener("click", () => showSection("dashboard"));
-  });
-
-  document.getElementById("joinBtn").addEventListener("click", async () => {
-    const code = document.getElementById("joinCodeInput").value.trim();
-
-    if (!currentUser) {
-      alert("Attends la connexion Firebase.");
-      return;
-    }
-
-    if (!code) {
-      alert("Entre un code !");
-      return;
-    }
-
-    if (!/^\d{6}$/.test(code)) {
-      alert("Le code doit contenir 6 chiffres.");
-      return;
-    }
+  $("joinBtn").addEventListener("click", async () => {
+    const code = $("joinCodeInput").value.trim();
+    if (!currentUser || !playerName) return alert("Connecte-toi et crée d'abord ton profil.");
+    if (!/^\d{6}$/.test(code)) return alert("Le code doit contenir exactement 6 chiffres.");
 
     try {
-      const metaSnapshot = await get(
-        ref(db, "loveFutureRooms/" + code + "/meta")
-      );
-
-      if (!metaSnapshot.exists()) {
-        alert("Cette salle n'existe pas !");
-        return;
-      }
+      const metaSnapshot = await get(ref(db, roomPath(code, "meta")));
+      if (!metaSnapshot.exists()) return alert("Cette salle n'existe pas ou a été supprimée.");
 
       const meta = metaSnapshot.val();
-
-      if (meta.type !== "duo" && meta.type !== "group") {
-        alert("Type de salle inconnu.");
-        return;
+      if (!meta || !["duo", "group"].includes(meta.type)) {
+        return alert("Les informations de cette salle sont incorrectes.");
       }
 
-      const playersSnapshot = await get(
-        ref(db, "loveFutureRooms/" + code + "/players")
-      );
-
+      const playersSnapshot = await get(ref(db, roomPath(code, "players")));
       const players = playersSnapshot.val() || {};
-      const playerCount = Object.keys(players).length;
+      const count = Object.keys(players).length;
       const maximum = meta.type === "duo" ? 2 : 20;
 
-      if (!players[currentUser.uid] && playerCount >= maximum) {
-        alert("Cette salle est complète.");
-        return;
+      if (!players[currentUser.uid] && count >= maximum) {
+        return alert("Cette salle est complète.");
       }
-
       await enterRoom(code);
-
     } catch (error) {
-      console.error(error);
+      console.error("Rejoindre une salle :", error);
       alert("Impossible de rejoindre. Vérifie les règles Firebase.");
     }
   });
 
-
-  // ENTRER DANS UNE SALLE
-
-  /** @param {string} code */
   async function enterRoom(code) {
-    if (!currentUser) {
-      alert("Attends la connexion Firebase.");
-      return;
-    }
-
+    if (!currentUser || !playerName) return;
     try {
       await leaveRoom(false);
 
-      currentRoom = code;
-
-      const metaSnapshot = await get(
-        ref(db, "loveFutureRooms/" + code + "/meta")
-      );
-
-      if (!metaSnapshot.exists()) {
-        alert("Cette salle n'existe plus.");
-        currentRoom = "";
-        return;
-      }
-
+      const metaSnapshot = await get(ref(db, roomPath(code, "meta")));
+      if (!metaSnapshot.exists()) throw new Error("Salle introuvable.");
       const meta = metaSnapshot.val();
 
+      currentRoom = code;
       currentRoomType = meta.type;
       isHost = meta.hostUid === currentUser.uid;
 
-      const playerRef = ref(
-        db,
-        "loveFutureRooms/" + code + "/players/" + currentUser.uid
-      );
+      const playerRef = ref(db, roomPath(code, "players/" + currentUser.uid));
 
+      // Enregistre la suppression automatique en cas de déconnexion.
+      await onDisconnect(playerRef).remove();
       await set(playerRef, {
         name: playerName,
         joinedAt: Date.now()
       });
 
-      await onDisconnect(playerRef).remove();
-
-      document.getElementById("roomCode").textContent = code;
-
-      document.getElementById("roomTitle").textContent =
-        currentRoomType === "duo" ? "Mode Duo ❤️" : "Mode Groupe 💗";
-
-      document.getElementById("hostQuestionControls")
-        .classList.toggle("hidden", !isHost);
-
+      $("roomCode").textContent = code;
+      $("roomTitle").textContent = currentRoomType === "duo" ? "Mode Duo ❤️" : "Mode Groupe 💗";
+      $("hostQuestionControls").classList.toggle("hidden", !isHost);
+      $("questionStatus").textContent = isHost
+        ? "Tu es l'organisateur : tu peux envoyer les questions."
+        : "Seul l'organisateur peut envoyer une question.";
+      $("messages").replaceChildren();
+      $("participants").textContent = "Chargement des participants...";
       showSection("room");
 
       listenToPlayers();
       listenToMessages();
       listenToQuestion();
-
     } catch (error) {
-      console.error(error);
-      alert("Erreur lors de l'entrée dans la salle.");
+      console.error("Entrée dans la salle :", error);
+      currentRoom = "";
+      currentRoomType = "";
+      isHost = false;
+      alert("Erreur lors de l'entrée dans la salle. Vérifie les règles Firebase.");
     }
-  }
-
-
-  // PARTICIPANTS EN DIRECT
-
-  /** @param {any} snapshot */
-  function handlePlayersSnapshot(snapshot) {
-    const container = document.getElementById("participants");
-    container.replaceChildren();
-
-    const players = snapshot.val() || {};
-    const entries = Object.entries(players);
-
-    if (entries.length === 0) {
-      container.textContent = "Aucun participant pour le moment.";
-      return;
-    }
-
-    entries.forEach(([uid, player]) => {
-      const item = document.createElement("div");
-      item.className = "participant";
-
-      item.textContent =
-        (player.name || "Participant") +
-        (uid === currentUser.uid ? " (toi)" : "");
-
-      container.appendChild(item);
-    });
   }
 
   function listenToPlayers() {
     if (stopPlayersListener) stopPlayersListener();
+    const playersRef = ref(db, roomPath(currentRoom, "players"));
+    stopPlayersListener = onValue(playersRef, snapshot => {
+      const container = $("participants");
+      container.replaceChildren();
+      const players = snapshot.val() || {};
+      const entries = Object.entries(players);
 
-    const playersRef = ref(
-      db,
-      "loveFutureRooms/" + currentRoom + "/players"
-    );
+      if (!entries.length) {
+        container.textContent = "Aucun participant pour le moment.";
+        return;
+      }
 
-    stopPlayersListener = onValue(playersRef, handlePlayersSnapshot);
-  }
-
-
-  // CHAT EN DIRECT
-
-  /** @param {any} snapshot */
-  function handleMessagesSnapshot(snapshot) {
-    const container = document.getElementById("messages");
-    container.replaceChildren();
-
-    const messages = snapshot.val() || {};
-
-    const entries = Object.values(messages)
-      .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0))
-      .slice(-100);
-
-    entries.forEach(message => {
-      const item = document.createElement("div");
-      item.className = "message";
-
-      const author = document.createElement("strong");
-      author.textContent = (message.name || "Participant") + " : ";
-
-      const content = document.createElement("span");
-      content.textContent = message.text || "";
-
-      item.appendChild(author);
-      item.appendChild(content);
-      container.appendChild(item);
+      entries.forEach(([uid, player]) => {
+        const item = document.createElement("div");
+        item.className = "participant";
+        item.textContent = (player.name || "Participant") +
+          (uid === currentUser.uid ? " (toi)" : "");
+        container.appendChild(item);
+      });
+    }, error => {
+      console.error("Écoute des participants :", error);
+      $("participants").textContent = "Impossible de charger les participants.";
     });
-
-    container.scrollTop = container.scrollHeight;
   }
 
   function listenToMessages() {
     if (stopMessagesListener) stopMessagesListener();
+    const messagesRef = ref(db, roomPath(currentRoom, "messages"));
+    stopMessagesListener = onValue(messagesRef, snapshot => {
+      const container = $("messages");
+      container.replaceChildren();
+      const messages = snapshot.val() || {};
+      const entries = Object.values(messages)
+        .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0))
+        .slice(-100);
 
-    const messagesRef = ref(
-      db,
-      "loveFutureRooms/" + currentRoom + "/messages"
-    );
-
-    stopMessagesListener = onValue(messagesRef, handleMessagesSnapshot);
-  }
-
-
-  document.getElementById("sendMessageBtn")
-    .addEventListener("click", async () => {
-
-      const input = document.getElementById("messageInput");
-      const message = input.value.trim();
-
-      if (!message || !currentRoom || !currentUser) return;
-
-      try {
-        await push(
-          ref(db, "loveFutureRooms/" + currentRoom + "/messages"),
-          {
-            uid: currentUser.uid,
-            name: playerName,
-            text: message,
-            createdAt: Date.now()
-          }
-        );
-
-        input.value = "";
-
-      } catch (error) {
-        console.error(error);
-        alert("Message non envoyé. Vérifie les règles Firebase.");
-      }
+      entries.forEach(message => {
+        const item = document.createElement("div");
+        item.className = "message";
+        const author = document.createElement("strong");
+        author.textContent = (message.name || "Participant") + " : ";
+        const content = document.createElement("span");
+        content.textContent = message.text || "";
+        item.append(author, content);
+        container.appendChild(item);
+      });
+      container.scrollTop = container.scrollHeight;
+    }, error => {
+      console.error("Écoute des messages :", error);
+      $("messages").textContent = "Impossible de charger les messages.";
     });
-
-
-  // QUESTIONS PARTAGEES
-
-  /** @param {any} snapshot */
-  function handleQuestionSnapshot(snapshot) {
-    const question = snapshot.val();
-    const display = document.getElementById("currentQuestion");
-
-    if (!question) {
-      display.textContent = "En attente de la première question...";
-      return;
-    }
-
-    display.textContent =
-      (question.category || "Question") + " : " +
-      (question.text || "");
   }
+
+  async function sendMessage() {
+    const input = $("messageInput");
+    const message = input.value.trim();
+    if (!message || !currentRoom || !currentUser) return;
+    if (message.length > 500) return alert("Message trop long.");
+
+    try {
+      await push(ref(db, roomPath(currentRoom, "messages")), {
+        uid: currentUser.uid,
+        name: playerName,
+        text: message,
+        createdAt: Date.now()
+      });
+      input.value = "";
+    } catch (error) {
+      console.error("Envoi du message :", error);
+      alert("Message non envoyé. Vérifie les règles Firebase.");
+    }
+  }
+
+  $("sendMessageBtn").addEventListener("click", sendMessage);
+  $("messageInput").addEventListener("keydown", event => {
+    if (event.key === "Enter") sendMessage();
+  });
 
   function listenToQuestion() {
     if (stopQuestionListener) stopQuestionListener();
-
-    const questionRef = ref(
-      db,
-      "loveFutureRooms/" + currentRoom + "/question"
-    );
-
-    stopQuestionListener = onValue(questionRef, handleQuestionSnapshot);
+    const questionRef = ref(db, roomPath(currentRoom, "question"));
+    stopQuestionListener = onValue(questionRef, snapshot => {
+      const question = snapshot.val();
+      $("currentQuestion").textContent = !question
+        ? "En attente de la première question..."
+        : (question.category || "Question") + " : " + (question.text || "");
+    }, error => {
+      console.error("Écoute de la question :", error);
+      $("currentQuestion").textContent = "Impossible de charger la question.";
+    });
   }
 
+  $("sendQuestionBtn").addEventListener("click", async () => {
+    if (!isHost || !currentRoom) return;
+    const input = $("questionInput");
+    const question = input.value.trim();
+    if (!question) return alert("Écris une question.");
+    if (question.length > 300) return alert("Question trop longue.");
 
-  document.getElementById("sendQuestionBtn")
-    .addEventListener("click", async () => {
+    try {
+      await set(ref(db, roomPath(currentRoom, "question")), {
+        category: $("categorySelect").value,
+        text: question,
+        createdAt: Date.now(),
+        authorUid: currentUser.uid
+      });
+      input.value = "";
+    } catch (error) {
+      console.error("Envoi de la question :", error);
+      alert("Question non envoyée. Vérifie les règles Firebase.");
+    }
+  });
 
-      if (!isHost || !currentRoom) return;
-
-      const input = document.getElementById("questionInput");
-      const question = input.value.trim();
-
-      if (!question) {
-        alert("Écris une question.");
-        return;
-      }
-
-      const category = document.getElementById("categorySelect").value;
-
-      try {
-        await set(
-          ref(db, "loveFutureRooms/" + currentRoom + "/question"),
-          {
-            category: category,
-            text: question,
-            createdAt: Date.now()
-          }
-        );
-
-        input.value = "";
-
-      } catch (error) {
-        console.error(error);
-        alert("Question non envoyée. Vérifie les règles Firebase.");
-      }
-    });
-
-
-  // QUITTER LA SALLE
+  $("copyCodeBtn").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(currentRoom);
+      $("copyCodeBtn").textContent = "Code copié !";
+      setTimeout(() => $("copyCodeBtn").textContent = "Copier le code", 1800);
+    } catch {
+      alert("Ton code est : " + currentRoom);
+    }
+  });
 
   async function leaveRoom(returnToDashboard = true) {
-    if (stopPlayersListener) {
-      stopPlayersListener();
-      stopPlayersListener = null;
-    }
+    const oldRoom = currentRoom;
+    stopRoomListeners();
 
-    if (stopMessagesListener) {
-      stopMessagesListener();
-      stopMessagesListener = null;
-    }
-
-    if (stopQuestionListener) {
-      stopQuestionListener();
-      stopQuestionListener = null;
-    }
-
-    if (currentRoom && currentUser) {
+    if (oldRoom && currentUser) {
+      const playerRef = ref(db, roomPath(oldRoom, "players/" + currentUser.uid));
       try {
-        const playerRef = ref(
-          db,
-          "loveFutureRooms/" + currentRoom + "/players/" + currentUser.uid
-        );
-
         await onDisconnect(playerRef).cancel();
         await remove(playerRef);
-
       } catch (error) {
-        console.error("Erreur en quittant :", error);
+        console.warn("Nettoyage de la présence :", error);
       }
     }
 
@@ -804,26 +507,13 @@
     currentRoomType = "";
     isHost = false;
 
-    if (returnToDashboard) {
-      showSection("dashboard");
-    }
+    if (returnToDashboard) showSection("dashboard");
   }
 
-
-  document.getElementById("leaveBtn")
-    .addEventListener("click", () => leaveRoom());
-
-
-  // ENVOYER AVEC LA TOUCHE ENTREE
-
-  document.getElementById("messageInput")
-    .addEventListener("keydown", event => {
-      if (event.key === "Enter") {
-        document.getElementById("sendMessageBtn").click();
-      }
-    });
-
+  $("leaveBtn").addEventListener("click", () => leaveRoom());
+  window.addEventListener("pagehide", () => {
+    // onDisconnect est également enregistré côté serveur à l'entrée dans la salle.
+  });
 </script>
-
 </body>
 </html>
